@@ -1,0 +1,22 @@
+FROM node:18.20-alpine
+
+WORKDIR /app
+
+# Copy package files
+COPY package.json .
+COPY yarn.lock .
+COPY packages/server/package.json ./packages/server/
+
+# Copy config files
+COPY packages/server/config ./packages/server/config
+COPY packages/server/.sequelizerc ./packages/server/.sequelizerc
+
+# Install dependencies
+RUN yarn install
+
+# Copy the rest of the application
+COPY . .
+
+EXPOSE 8000
+
+CMD ["yarn", "workspace", "@task-management/server", "start"]

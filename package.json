@@ -1,0 +1,8 @@
+{
+  "private": true,
+  "workspaces": [
+    "packages/*"
+  ],
+  "name": "task-management-monorepo",
+  "version": "1.0.0"
+}
